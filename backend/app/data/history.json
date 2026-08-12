@@ -2764,5 +2764,141 @@
     ],
     "created_at": "2026-08-12T05:45:39.867959Z",
     "user_id": null
+  },
+  {
+    "scan_id": "92757237-678c-4fda-a789-264f9d24e8b1",
+    "scan_type": "url",
+    "target": "https://google.com",
+    "trust_score": 100.0,
+    "risk_level": "low",
+    "confidence_score": 90.0,
+    "reasoning": "The website shows strong credibility indicators, including an established domain authority, active high-quality SSL certificate, and zero listings on prominent security threat databases.",
+    "recommendation": "This website appears safe for standard use. You can interact with it safely.",
+    "evidence": [
+      {
+        "category": "Security",
+        "title": "HTTPS Protocol",
+        "description": "The website uses secure, encrypted HTTPS transmission.",
+        "status": "success",
+        "weight": 0.15,
+        "score": 100.0
+      },
+      {
+        "category": "Reputation",
+        "title": "URL Heuristics",
+        "description": "No suspicious URL heuristic patterns detected.",
+        "status": "success",
+        "weight": 0.2,
+        "score": 100.0
+      },
+      {
+        "category": "Reputation",
+        "title": "Domain Registration Age",
+        "description": "Domain is established. Registration age is 10558 days (approx. 28 years).",
+        "status": "success",
+        "weight": 0.2,
+        "score": 100.0
+      },
+      {
+        "category": "Security",
+        "title": "VirusTotal Threat Intelligence",
+        "description": "VirusTotal report (Simulated): 0 engines flag this URL as malicious.",
+        "status": "success",
+        "weight": 0.25,
+        "score": 100.0
+      },
+      {
+        "category": "Security",
+        "title": "Google Safe Browsing",
+        "description": "Google Safe Browsing (Simulated): URL is clean.",
+        "status": "success",
+        "weight": 0.2,
+        "score": 100.0
+      }
+    ],
+    "created_at": "2026-08-12T05:45:50.881091Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "4d3f22ee-d9e9-4f7c-ba28-f31b42a9a1b1",
+    "scan_type": "text",
+    "target": "CONGRATULATIONS! You've been selected to receive a $1000 Amazon gift card. Click here NOW to claim y...",
+    "trust_score": 50.0,
+    "risk_level": "medium",
+    "confidence_score": 75.0,
+    "reasoning": "This text contains SMiShing scam markers: financial lure incentives, high urgency ('claim now'), and short-form link shortcuts.",
+    "recommendation": "Ignore the message and block the sender. Avoid clicking any link provided in unsolicited messages.",
+    "evidence": [
+      {
+        "category": "AI Analysis",
+        "title": "Semantic Analysis",
+        "description": "Text content analysis completed.",
+        "status": "warning",
+        "weight": 1.0,
+        "score": 50.0
+      }
+    ],
+    "created_at": "2026-08-12T05:45:50.889348Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "a53773a9-d965-4e6a-badd-a91028c99ecc",
+    "scan_type": "email",
+    "target": "Email: \u26a0\ufe0f Urgent: Your account will be DELETED in 24 hours! (Sender: security-noreply@gmail.com)",
+    "trust_score": 53.8,
+    "risk_level": "medium",
+    "confidence_score": 85.0,
+    "reasoning": "The website shows strong credibility indicators, including an established domain authority, active high-quality SSL certificate, and zero listings on prominent security threat databases.",
+    "recommendation": "This website appears safe for standard use. You can interact with it safely.",
+    "evidence": [
+      {
+        "category": "Reputation",
+        "title": "Public/Free Email Sender",
+        "description": "Sent from public freemail domain (@gmail.com). Enterprise alerts rarely originate from public webmail.",
+        "status": "warning",
+        "weight": 0.25,
+        "score": 60.0
+      },
+      {
+        "category": "Security",
+        "title": "Email Hyperlinks Analysis",
+        "description": "Contains 1 embedded link(s). Warnings: Links point to hosts with credential harvesting keywords; Contains raw IP address URLs",
+        "status": "danger",
+        "weight": 0.25,
+        "score": 55.0
+      },
+      {
+        "category": "AI Analysis",
+        "title": "AI Language Semantics",
+        "description": "AI analysis completed.",
+        "status": "warning",
+        "weight": 0.5,
+        "score": 50.0
+      }
+    ],
+    "created_at": "2026-08-12T05:45:50.897029Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "11aa05dc-4040-4cfe-aba8-89dc62249595",
+    "scan_type": "text",
+    "target": "chmod +x start.sh\n./start.sh",
+    "trust_score": 50.0,
+    "risk_level": "medium",
+    "confidence_score": 75.0,
+    "reasoning": "The text content does not display any known spam, scam, or emotional manipulation markers.",
+    "recommendation": "Safe to interact with. Normal response is fine.",
+    "evidence": [
+      {
+        "category": "AI Analysis",
+        "title": "Semantic Analysis",
+        "description": "Text content analysis completed.",
+        "status": "warning",
+        "weight": 1.0,
+        "score": 50.0
+      }
+    ],
+    "created_at": "2026-08-12T05:47:46.850247Z",
+    "user_id": null
   }
 ]
