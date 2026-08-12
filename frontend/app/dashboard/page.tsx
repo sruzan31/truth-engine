@@ -10,7 +10,7 @@ import {
 } from 'lucide-react';
 import HistoryTable from '@/components/HistoryTable';
 import Skeleton from '@/components/Skeleton';
-import apiService, { ApiError } from '@/services/api';
+import apiService from '@/services/api';
 import { DashboardStats, AnalysisResult } from '@/types';
 
 interface ErrorInfo {
@@ -96,12 +96,13 @@ export default function DashboardPage() {
           setScans(historyData);
           setRetryAttempt(0);
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Failed to fetch dashboard data:', err);
         if (active) {
-          const status = err.status;
-          const message = err.message || 'Service temporarily unavailable.';
-          const detail = err.detail;
+          const error = err as { status?: number; message?: string; detail?: string };
+          const status = error.status;
+          const message = error.message || 'Service temporarily unavailable.';
+          const detail = error.detail;
           setErrorInfo({ status, message, detail });
 
           if (isRetryableError(status) && retryAttempt < 3) {
@@ -131,7 +132,7 @@ export default function DashboardPage() {
         clearTimeout(timerId);
       }
     };
-  }, [triggerCount]);
+  }, [triggerCount, retryAttempt]);
 
   const handleRetry = () => {
     setRetryAttempt(0);
