@@ -2954,5 +2954,49 @@
     ],
     "created_at": "2026-08-12T05:53:01.995831Z",
     "user_id": null
+  },
+  {
+    "scan_id": "02c8bcb0-442e-47ce-967b-96b9983aab56",
+    "scan_type": "text",
+    "target": "# FIX MY TRUTH ENGINE - DO NOT JUST EXPLAIN, ACTUALLY FIX IT",
+    "trust_score": 50.0,
+    "risk_level": "medium",
+    "confidence_score": 75.0,
+    "reasoning": "The text content does not display any known spam, scam, or emotional manipulation markers.",
+    "recommendation": "Safe to interact with. Normal response is fine.",
+    "evidence": [
+      {
+        "category": "AI Analysis",
+        "title": "Semantic Analysis",
+        "description": "Text content analysis completed.",
+        "status": "warning",
+        "weight": 1.0,
+        "score": 50.0
+      }
+    ],
+    "created_at": "2026-08-12T06:01:24.768389Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "33c02ba5-d9d9-4f15-8ecd-7a9aaaf37e6d",
+    "scan_type": "text",
+    "target": "CONGRATULATIONS! You have won a free iPhone. Click here to claim your prize now!",
+    "trust_score": 50.0,
+    "risk_level": "medium",
+    "confidence_score": 75.0,
+    "reasoning": "This text contains SMiShing scam markers: financial lure incentives, high urgency ('claim now'), and short-form link shortcuts.",
+    "recommendation": "Ignore the message and block the sender. Avoid clicking any link provided in unsolicited messages.",
+    "evidence": [
+      {
+        "category": "AI Analysis",
+        "title": "Semantic Analysis",
+        "description": "Text content analysis completed.",
+        "status": "warning",
+        "weight": 1.0,
+        "score": 50.0
+      }
+    ],
+    "created_at": "2026-08-12T06:06:51.585003Z",
+    "user_id": null
   }
 ]
