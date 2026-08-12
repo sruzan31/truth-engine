@@ -2,7 +2,65 @@
 
 import React, { useState, useEffect } from 'react';
 import { Settings, AlertTriangle } from 'lucide-react';
-import apiService from '@/services/api';
+import apiService, { ApiError } from '@/services/api';
+
+interface ErrorInfo {
+  message: string;
+  status?: number;
+  detail?: string;
+}
+
+const getErrorMessage = (error: ErrorInfo): { title: string; description: string } => {
+  if (error.status === undefined) {
+    return {
+      title: 'Connection Failure',
+      description: 'Unable to connect to the Truth Engine backend. Please check if the server is running.',
+    };
+  }
+  switch (error.status) {
+    case 404:
+      return {
+        title: 'API Endpoint Not Found',
+        description: 'The requested API endpoint was not found on the server (HTTP 404).',
+      };
+    case 401:
+    case 403:
+      return {
+        title: 'Access Denied',
+        description: 'You do not have permission to access this resource (HTTP ' + error.status + ').',
+      };
+    case 422:
+      return {
+        title: 'Invalid Request',
+        description: 'The request contained invalid data or parameters (HTTP 422). ' + (error.detail || ''),
+      };
+    case 429:
+      return {
+        title: 'Rate Limit Exceeded',
+        description: 'Too many requests. Please try again later (HTTP 429).',
+      };
+    case 500:
+      return {
+        title: 'Internal Server Error',
+        description: 'The Truth Engine backend encountered an internal server error (HTTP 500).',
+      };
+    default:
+      if (error.status >= 500) {
+        return {
+          title: 'Server Error',
+          description: `The server responded with an error (HTTP ${error.status}).`,
+        };
+      }
+      return {
+        title: 'API Error',
+        description: error.message || `An unexpected error occurred (HTTP ${error.status}).`,
+      };
+  }
+};
+
+const isRetryableError = (status?: number): boolean => {
+  return status === undefined || (status >= 500 && status !== 501) || status === 408 || status === 429;
+};
 
 export default function SettingsPage() {
   const [serverStatus, setServerStatus] = useState<{
@@ -17,44 +75,61 @@ export default function SettingsPage() {
 
   const [loading, setLoading] = useState(true);
   const [cleared, setCleared] = useState(false);
-  const [retryCount, setRetryCount] = useState(0);
-  const [error, setError] = useState(false);
+  const [retryAttempt, setRetryAttempt] = useState(0);
+  const [triggerCount, setTriggerCount] = useState(0);
+  const [errorInfo, setErrorInfo] = useState<ErrorInfo | null>(null);
 
   useEffect(() => {
     let active = true;
+    let timerId: NodeJS.Timeout | null = null;
+
     const fetchStatus = async () => {
-      await Promise.resolve();
-      if (!active) return;
       try {
         setLoading(true);
-        setError(false);
+        setErrorInfo(null);
         const data = await apiService.getServerStatus();
-        if (active) setServerStatus(data);
-      } catch (err) {
+        if (active) {
+          setServerStatus(data);
+          setRetryAttempt(0);
+        }
+      } catch (err: any) {
         console.error('Could not connect to backend server:', err);
-        if (active) setError(true);
+        if (active) {
+          const status = err.status;
+          const message = err.message || 'Service temporarily unavailable.';
+          const detail = err.detail;
+          setErrorInfo({ status, message, detail });
+
+          if (isRetryableError(status) && retryAttempt < 3) {
+            const nextAttempt = retryAttempt + 1;
+            const delayMs = 2000 * Math.pow(2, retryAttempt);
+            console.warn(`Transient error. Retrying in ${delayMs}ms (Attempt ${nextAttempt}/3)...`);
+            timerId = setTimeout(() => {
+              if (active) {
+                setRetryAttempt(nextAttempt);
+                setTriggerCount((prev) => prev + 1);
+              }
+            }, delayMs);
+          }
+        }
       } finally {
-        if (active) setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     };
     fetchStatus();
     return () => {
       active = false;
+      if (timerId) {
+        clearTimeout(timerId);
+      }
     };
-  }, [retryCount]);
-
-  // Automatic check status retry after 10 seconds
-  useEffect(() => {
-    if (error) {
-      const timer = setTimeout(() => {
-        setRetryCount((prev) => prev + 1);
-      }, 10000);
-      return () => clearTimeout(timer);
-    }
-  }, [error]);
+  }, [triggerCount]);
 
   const handleRetry = () => {
-    setRetryCount((prev) => prev + 1);
+    setRetryAttempt(0);
+    setTriggerCount((prev) => prev + 1);
   };
 
   const handleClearHistory = () => {
@@ -140,10 +215,10 @@ export default function SettingsPage() {
             ) : (
               <div className="p-6 rounded-2xl bg-[#7F1D1D]/10 border border-[#F87171]/20 space-y-4 max-w-xl mx-auto text-center shadow-lg">
                 <div className="flex flex-col items-center gap-2">
-                  <AlertTriangle className="w-8 h-8 text-[#F87171] animate-bounce" />
-                  <h3 className="text-base font-bold text-white font-mono">Service Temporarily Unavailable</h3>
+                  <AlertTriangle className="w-8 h-8 text-[#F87171]" />
+                  <h3 className="text-base font-bold text-white font-mono">{errorInfo ? getErrorMessage(errorInfo).title : 'Service Temporarily Unavailable'}</h3>
                   <p className="text-xs text-[#CBD5E1] max-w-md leading-relaxed">
-                    The security command server is currently offline or unreachable. Please verify your connection or retry.
+                    {errorInfo ? getErrorMessage(errorInfo).description : 'The security command server is currently offline or unreachable. Please verify your connection or retry.'}
                   </p>
                 </div>
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -154,9 +229,11 @@ export default function SettingsPage() {
                   >
                     {loading ? 'Checking...' : 'Retry Connection'}
                   </button>
-                  <span className="text-[10px] text-[#94A3B8] font-mono animate-pulse">
-                    Retrying automatically in 10s...
-                  </span>
+                  {errorInfo && retryAttempt < 3 && isRetryableError(errorInfo.status) && (
+                    <span className="text-[10px] text-[#94A3B8] font-mono animate-pulse">
+                      Retrying automatically (Attempt {retryAttempt + 1}/3)...
+                    </span>
+                  )}
                 </div>
               </div>
             )}

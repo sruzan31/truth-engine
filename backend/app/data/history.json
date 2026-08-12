@@ -2520,5 +2520,249 @@
     ],
     "created_at": "2026-08-02T11:46:56.647544Z",
     "user_id": null
+  },
+  {
+    "scan_id": "5baf83e9-37fc-4825-92b8-926bd6c72e9f",
+    "scan_type": "url",
+    "target": "http://paypal-secure-update.phish-scam.com/login",
+    "trust_score": 24.5,
+    "risk_level": "critical",
+    "confidence_score": 84.0,
+    "reasoning": "The URL exhibits classical characteristics of a credential harvesting phishing page. It features a recently registered domain name, lacks reputable institutional ownership, and uses an obfuscated path structure mimicking standard payment processors.",
+    "recommendation": "Do NOT visit this URL. If you have already entered credentials, immediately change your passwords on the official site.",
+    "evidence": [
+      {
+        "category": "Security",
+        "title": "Unencrypted HTTP Connection",
+        "description": "The website uses HTTP. Traffic can be intercepted, read, or modified by attackers.",
+        "status": "danger",
+        "weight": 0.15,
+        "score": 20.0
+      },
+      {
+        "category": "Reputation",
+        "title": "URL Heuristics",
+        "description": "Suspicious layout: Domain contains highly-targeted brand/trust terms: secure, update, paypal; Contains hyphens in host domain name, which is common in spoofing",
+        "status": "danger",
+        "weight": 0.2,
+        "score": 45.0
+      },
+      {
+        "category": "Reputation",
+        "title": "Domain Age (WHOIS Lookup)",
+        "description": "Unable to verify domain age via public WHOIS queries. Status unconfirmed.",
+        "status": "info",
+        "weight": 0.2,
+        "score": 50.0
+      },
+      {
+        "category": "Security",
+        "title": "VirusTotal Threat Intelligence",
+        "description": "VirusTotal report (Simulated): 14 engines flagged this URL as Phishing/Malicious.",
+        "status": "danger",
+        "weight": 0.25,
+        "score": 10.0
+      },
+      {
+        "category": "Security",
+        "title": "Google Safe Browsing",
+        "description": "Google Safe Browsing (Simulated): URL is listed on threat database for PHISHING.",
+        "status": "danger",
+        "weight": 0.2,
+        "score": 0.0
+      }
+    ],
+    "created_at": "2026-08-12T05:41:08.862321Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "a75e7c05-e1c9-4fde-93b7-d2257641813f",
+    "scan_type": "url",
+    "target": "https://google.com",
+    "trust_score": 100.0,
+    "risk_level": "low",
+    "confidence_score": 90.0,
+    "reasoning": "The website shows strong credibility indicators, including an established domain authority, active high-quality SSL certificate, and zero listings on prominent security threat databases.",
+    "recommendation": "This website appears safe for standard use. You can interact with it safely.",
+    "evidence": [
+      {
+        "category": "Security",
+        "title": "HTTPS Protocol",
+        "description": "The website uses secure, encrypted HTTPS transmission.",
+        "status": "success",
+        "weight": 0.15,
+        "score": 100.0
+      },
+      {
+        "category": "Reputation",
+        "title": "URL Heuristics",
+        "description": "No suspicious URL heuristic patterns detected.",
+        "status": "success",
+        "weight": 0.2,
+        "score": 100.0
+      },
+      {
+        "category": "Reputation",
+        "title": "Domain Registration Age",
+        "description": "Domain is established. Registration age is 10558 days (approx. 28 years).",
+        "status": "success",
+        "weight": 0.2,
+        "score": 100.0
+      },
+      {
+        "category": "Security",
+        "title": "VirusTotal Threat Intelligence",
+        "description": "VirusTotal report (Simulated): 0 engines flag this URL as malicious.",
+        "status": "success",
+        "weight": 0.25,
+        "score": 100.0
+      },
+      {
+        "category": "Security",
+        "title": "Google Safe Browsing",
+        "description": "Google Safe Browsing (Simulated): URL is clean.",
+        "status": "success",
+        "weight": 0.2,
+        "score": 100.0
+      }
+    ],
+    "created_at": "2026-08-12T05:41:21.187786Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "2b2fa9b6-feb4-49dc-86d7-f65fd3cd6e65",
+    "scan_type": "text",
+    "target": "CONGRATULATIONS! You've been selected to receive a $1000 Amazon gift card. Click here NOW to claim y...",
+    "trust_score": 50.0,
+    "risk_level": "medium",
+    "confidence_score": 75.0,
+    "reasoning": "This text contains SMiShing scam markers: financial lure incentives, high urgency ('claim now'), and short-form link shortcuts.",
+    "recommendation": "Ignore the message and block the sender. Avoid clicking any link provided in unsolicited messages.",
+    "evidence": [
+      {
+        "category": "AI Analysis",
+        "title": "Semantic Analysis",
+        "description": "Text content analysis completed.",
+        "status": "warning",
+        "weight": 1.0,
+        "score": 50.0
+      }
+    ],
+    "created_at": "2026-08-12T05:41:21.195952Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "09063c2c-a89d-40ab-a5d7-f663a6a098ec",
+    "scan_type": "email",
+    "target": "Email: \u26a0\ufe0f Urgent: Your account will be DELETED in 24 hours! (Sender: security-noreply@gmail.com)",
+    "trust_score": 53.8,
+    "risk_level": "medium",
+    "confidence_score": 85.0,
+    "reasoning": "The website shows strong credibility indicators, including an established domain authority, active high-quality SSL certificate, and zero listings on prominent security threat databases.",
+    "recommendation": "This website appears safe for standard use. You can interact with it safely.",
+    "evidence": [
+      {
+        "category": "Reputation",
+        "title": "Public/Free Email Sender",
+        "description": "Sent from public freemail domain (@gmail.com). Enterprise alerts rarely originate from public webmail.",
+        "status": "warning",
+        "weight": 0.25,
+        "score": 60.0
+      },
+      {
+        "category": "Security",
+        "title": "Email Hyperlinks Analysis",
+        "description": "Contains 1 embedded link(s). Warnings: Links point to hosts with credential harvesting keywords; Contains raw IP address URLs",
+        "status": "danger",
+        "weight": 0.25,
+        "score": 55.0
+      },
+      {
+        "category": "AI Analysis",
+        "title": "AI Language Semantics",
+        "description": "AI analysis completed.",
+        "status": "warning",
+        "weight": 0.5,
+        "score": 50.0
+      }
+    ],
+    "created_at": "2026-08-12T05:41:21.201454Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "ae2f5335-6059-4a22-a0b1-b9a393c8a6eb",
+    "scan_type": "text",
+    "target": "# FIX MY TRUTH ENGINE \u2014 DO NOT JUST EXPLAIN, ACTUALLY FIX IT\n\nYou are the **primary coding/debugging...",
+    "trust_score": 50.0,
+    "risk_level": "medium",
+    "confidence_score": 75.0,
+    "reasoning": "The text content does not display any known spam, scam, or emotional manipulation markers.",
+    "recommendation": "Safe to interact with. Normal response is fine.",
+    "evidence": [
+      {
+        "category": "AI Analysis",
+        "title": "Semantic Analysis",
+        "description": "Text content analysis completed.",
+        "status": "warning",
+        "weight": 1.0,
+        "score": 50.0
+      }
+    ],
+    "created_at": "2026-08-12T05:44:00.808583Z",
+    "user_id": null
+  },
+  {
+    "scan_id": "83b28073-021c-43c1-ba7c-3dc9abb1ff16",
+    "scan_type": "url",
+    "target": "http://paypal-secure-update.phish-scam.com/login",
+    "trust_score": 24.5,
+    "risk_level": "critical",
+    "confidence_score": 84.0,
+    "reasoning": "The URL exhibits classical characteristics of a credential harvesting phishing page. It features a recently registered domain name, lacks reputable institutional ownership, and uses an obfuscated path structure mimicking standard payment processors.",
+    "recommendation": "Do NOT visit this URL. If you have already entered credentials, immediately change your passwords on the official site.",
+    "evidence": [
+      {
+        "category": "Security",
+        "title": "Unencrypted HTTP Connection",
+        "description": "The website uses HTTP. Traffic can be intercepted, read, or modified by attackers.",
+        "status": "danger",
+        "weight": 0.15,
+        "score": 20.0
+      },
+      {
+        "category": "Reputation",
+        "title": "URL Heuristics",
+        "description": "Suspicious layout: Domain contains highly-targeted brand/trust terms: secure, update, paypal; Contains hyphens in host domain name, which is common in spoofing",
+        "status": "danger",
+        "weight": 0.2,
+        "score": 45.0
+      },
+      {
+        "category": "Reputation",
+        "title": "Domain Age (WHOIS Lookup)",
+        "description": "Unable to verify domain age via public WHOIS queries. Status unconfirmed.",
+        "status": "info",
+        "weight": 0.2,
+        "score": 50.0
+      },
+      {
+        "category": "Security",
+        "title": "VirusTotal Threat Intelligence",
+        "description": "VirusTotal report (Simulated): 14 engines flagged this URL as Phishing/Malicious.",
+        "status": "danger",
+        "weight": 0.25,
+        "score": 10.0
+      },
+      {
+        "category": "Security",
+        "title": "Google Safe Browsing",
+        "description": "Google Safe Browsing (Simulated): URL is listed on threat database for PHISHING.",
+        "status": "danger",
+        "weight": 0.2,
+        "score": 0.0
+      }
+    ],
+    "created_at": "2026-08-12T05:45:39.867959Z",
+    "user_id": null
   }
 ]

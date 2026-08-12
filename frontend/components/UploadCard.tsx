@@ -133,8 +133,7 @@ export default function UploadCard({
           return;
         }
         onAnalysisStart('Analyzing acoustic voice frequencies...');
-        // Fallback for voice using file analyzer
-        const res = await apiService.analyzeImage(selectedFile);
+        const res = await apiService.analyzeVoice(selectedFile, userId);
         onAnalysisSuccess(res);
       }
     } catch (err: unknown) {

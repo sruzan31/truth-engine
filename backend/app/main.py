@@ -20,7 +20,7 @@ origins = [
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=origins,
+    allow_origins=settings.CORS_ORIGINS,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -52,3 +52,11 @@ async def health():
         "status": "healthy",
         "api": "online"
     }
+
+@app.get("/api/v1/health")
+async def api_health():
+    return {
+        "status": "ok",
+        "service": "truth-engine"
+    }
+

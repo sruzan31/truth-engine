@@ -44,8 +44,8 @@ sleep 1
 # Start FastAPI Backend
 echo ""
 echo -e "${YELLOW}► Starting FastAPI Backend (port 8000)...${NC}"
-cd "$SCRIPT_DIR"
-"$SCRIPT_DIR/backend/venv/bin/uvicorn" backend.app.main:app \
+cd "$SCRIPT_DIR/backend"
+venv/bin/uvicorn app.main:app \
   --host 127.0.0.1 \
   --port 8000 \
   --reload \

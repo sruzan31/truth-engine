@@ -2,15 +2,20 @@ import { AnalysisResult, DashboardStats } from '../types';
 
 // Determine the API base URL dynamically without hardcoding localhost inside components
 const getApiBaseUrl = (): string => {
-  if (process.env.NEXT_PUBLIC_API_URL) {
-    return process.env.NEXT_PUBLIC_API_URL;
+  let baseUrl = process.env.NEXT_PUBLIC_API_URL || '';
+  if (!baseUrl && process.env.NODE_ENV !== 'production') {
+    baseUrl = 'http://localhost:8000';
   }
-  if (process.env.NODE_ENV === 'production') {
-    // In production, only use configuration from env variables.
-    return '';
+  
+  if (baseUrl) {
+    const trimmed = baseUrl.replace(/\/+$/, '');
+    if (!trimmed.endsWith('/api/v1')) {
+      return `${trimmed}/api/v1`;
+    }
+    return trimmed;
   }
-  // Development default
-  return 'http://localhost:8000/api/v1';
+  
+  return '';
 };
 
 export const API_BASE_URL = getApiBaseUrl();
@@ -227,6 +232,19 @@ export const apiService = {
       formData.append('user_id', userId);
     }
     return request<AnalysisResult>('/analyze/pdf', {
+      method: 'POST',
+      credentials: 'include',
+      body: formData,
+    });
+  },
+
+  async analyzeVoice(file: File, userId?: string | null): Promise<AnalysisResult> {
+    const formData = new FormData();
+    formData.append('file', file);
+    if (userId) {
+      formData.append('user_id', userId);
+    }
+    return request<AnalysisResult>('/analyze/voice', {
       method: 'POST',
       credentials: 'include',
       body: formData,
