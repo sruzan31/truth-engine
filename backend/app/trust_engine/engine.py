@@ -3,12 +3,8 @@ import logging
 from typing import List, Tuple
 from datetime import datetime
 import uuid
-try:
-    from app.models.schemas import EvidenceItem, AnalysisResult
-    from app.utils.gemini import analyze_with_gemini
-except ImportError:
-    from app.models.schemas import EvidenceItem, AnalysisResult
-    from app.utils.gemini import analyze_with_gemini
+from app.models.schemas import EvidenceItem, AnalysisResult
+from app.utils.gemini import analyze_with_gemini
 
 logger = logging.getLogger("uvicorn")
 

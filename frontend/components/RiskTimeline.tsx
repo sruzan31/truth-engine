@@ -38,24 +38,24 @@ export default function RiskTimeline() {
   ];
 
   return (
-    <div className="truth-card p-6 bg-[#FFFFFF] border border-[#E8E8E8] rounded-2xl shadow-sm space-y-4">
-      <div className="flex items-center justify-between border-b border-[#E8E8E8] pb-3">
-        <h4 className="text-xs font-mono font-bold uppercase text-[#111111] tracking-wider">
+    <div className="truth-card p-6 bg-bg-card border border-border-primary rounded-2xl shadow-xs space-y-4 transition-colors duration-200">
+      <div className="flex items-center justify-between border-b border-border-primary pb-3">
+        <h4 className="text-xs font-mono font-bold uppercase text-text-primary tracking-wider">
           Threat Verification Timeline
         </h4>
-        <span className="text-[10px] font-mono text-[#999999]">TOTAL TIME: 1.12s</span>
+        <span className="text-[10px] font-mono text-text-muted">TOTAL TIME: 1.12s</span>
       </div>
 
-      <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-[#E8E8E8]">
+      <div className="relative pl-6 space-y-6 before:absolute before:left-2.5 before:top-2 before:bottom-2 before:w-[1px] before:bg-border-primary">
         {timelineEvents.map((evt, idx) => (
           <div key={idx} className="relative group">
-            <div className="absolute -left-6 top-0.5 w-3 h-3 rounded-full bg-[#111111] border-2 border-white ring-2 ring-[#E8E8E8]" />
+            <div className="absolute -left-6 top-0.5 w-3 h-3 rounded-full bg-text-primary border-2 border-bg-card ring-2 ring-border-primary" />
             <div className="space-y-1">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-bold text-[#111111]">{evt.stage}</span>
-                <span className="text-[10px] font-mono text-[#999999]">{evt.time}</span>
+                <span className="text-xs font-bold text-text-primary">{evt.stage}</span>
+                <span className="text-[10px] font-mono text-text-muted">{evt.time}</span>
               </div>
-              <p className="text-xs text-[#666666] leading-relaxed">{evt.details}</p>
+              <p className="text-xs text-text-secondary leading-relaxed">{evt.details}</p>
             </div>
           </div>
         ))}

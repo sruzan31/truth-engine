@@ -71,13 +71,13 @@ export default function ResultsPage({ params }: ResultsPageProps) {
   if (error || !scan) {
     return (
       <div className="py-20 flex items-center justify-center">
-        <div className="rounded-[32px] border border-[#F87171]/20 bg-[#7F1D1D]/10 p-8 text-center shadow-[0_30px_80px_rgba(0,0,0,0.2)] max-w-md w-full space-y-4">
-          <AlertCircle className="mx-auto h-10 w-10 text-[#FECACA]" />
-          <h3 className="text-2xl font-semibold text-white">Report Not Available</h3>
-          <p className="text-sm text-[#CBD5E1] leading-relaxed">{error || 'Scan record not found.'}</p>
+        <div className="rounded-[32px] border border-border-primary bg-bg-card p-8 text-center shadow-xs max-w-md w-full space-y-4 transition-colors duration-200">
+          <AlertCircle className="mx-auto h-10 w-10 text-text-primary animate-pulse" />
+          <h3 className="text-2xl font-semibold text-text-primary">Report Not Available</h3>
+          <p className="text-sm text-text-secondary leading-relaxed">{error || 'Scan record not found.'}</p>
           <Link
             href="/analyze"
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#111827] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#1F2937]"
+            className="inline-flex items-center justify-center gap-2 rounded-full bg-bg-surface border border-border-primary px-5 py-3 text-sm font-semibold text-text-primary transition hover:bg-bg-secondary cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Console
@@ -90,46 +90,46 @@ export default function ResultsPage({ params }: ResultsPageProps) {
   return (
     <div className="space-y-6 py-6 print:p-0 print:bg-white">
       <div className="grid gap-6 lg:grid-cols-[1.1fr_0.9fr] items-start">
-        <div className="rounded-[32px] border border-white/10 bg-[#0B1121]/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+        <div className="rounded-[32px] border border-border-primary bg-bg-card p-6 shadow-xs transition-colors duration-200">
           <Link
             href="/analyze"
-            className="inline-flex items-center gap-2 text-sm text-[#94A3B8] transition hover:text-white"
+            className="inline-flex items-center gap-2 text-sm text-text-secondary transition hover:text-text-primary"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Console
           </Link>
           <div className="mt-6 space-y-4">
-            <span className="text-xs uppercase tracking-[0.3em] text-[#94A3B8]">Enterprise Trust Audit</span>
-            <h1 className="text-3xl font-semibold text-white">Security scan report</h1>
-            <p className="max-w-3xl text-sm leading-7 text-[#CBD5E1]">
+            <span className="text-xs uppercase tracking-[0.3em] text-text-muted">Enterprise Trust Audit</span>
+            <h1 className="text-3xl font-semibold text-text-primary">Security scan report</h1>
+            <p className="max-w-3xl text-sm leading-7 text-text-secondary">
               A detailed verdict for {scan.target} with risk levels, evidence findings, and recommended remediation steps.
             </p>
           </div>
         </div>
 
         <div className="space-y-4">
-          <div className="rounded-[28px] border border-white/10 bg-[#111827]/95 p-5 text-sm text-[#94A3B8] shadow-[0_20px_60px_rgba(0,0,0,0.24)]">
+          <div className="rounded-[28px] border border-border-primary bg-bg-card p-5 text-sm text-text-secondary shadow-xs transition-colors duration-200">
             <div className="flex items-center justify-between">
-              <span className="text-xs uppercase tracking-[0.32em] text-[#94A3B8]">Scan reference</span>
+              <span className="text-xs uppercase tracking-[0.32em] text-text-muted">Scan reference</span>
               <button
                 onClick={handleDownloadPdf}
-                className="rounded-full bg-[#3B82F6] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#2563EB]"
+                className="rounded-full bg-text-primary px-3 py-2 text-xs font-semibold text-bg-primary transition hover:opacity-90 cursor-pointer"
               >
                 Print report
               </button>
             </div>
             <div className="mt-4 space-y-2">
-              <div className="flex items-center justify-between text-white/80">
+              <div className="flex items-center justify-between text-text-secondary">
                 <span>ID</span>
-                <span className="font-semibold text-white truncate">{scan.scan_id}</span>
+                <span className="font-semibold text-text-primary font-mono truncate">{scan.scan_id}</span>
               </div>
-              <div className="flex items-center justify-between text-white/80">
+              <div className="flex items-center justify-between text-text-secondary">
                 <span>Date</span>
-                <span>{formatDate(scan.created_at)}</span>
+                <span className="font-mono">{formatDate(scan.created_at)}</span>
               </div>
-              <div className="flex items-center justify-between text-white/80">
+              <div className="flex items-center justify-between text-text-secondary">
                 <span>Vector</span>
-                <span className="capitalize">{scan.scan_type}</span>
+                <span className="capitalize font-semibold text-text-primary">{scan.scan_type}</span>
               </div>
             </div>
           </div>
@@ -138,20 +138,20 @@ export default function ResultsPage({ params }: ResultsPageProps) {
 
       <div className="grid gap-6 xl:grid-cols-[1.1fr_0.9fr]">
         <div className="space-y-6">
-          <div className="rounded-[32px] border border-white/10 bg-[#0B1121]/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+          <div className="rounded-[32px] border border-border-primary bg-bg-card p-6 shadow-xs transition-colors duration-200">
             <TrustGauge
               score={scan.trust_score}
               riskLevel={scan.risk_level}
               confidence={scan.confidence_score}
             />
           </div>
-          <div className="rounded-[32px] border border-white/10 bg-[#0B1121]/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+          <div className="rounded-[32px] border border-border-primary bg-bg-card p-6 shadow-xs transition-colors duration-200">
             <RiskTimeline />
           </div>
         </div>
 
         <div className="space-y-6">
-          <div className="rounded-[32px] border border-white/10 bg-[#0B1121]/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+          <div className="rounded-[32px] border border-border-primary bg-bg-card p-6 shadow-xs transition-colors duration-200">
             <RecommendationCard
               reasoning={scan.reasoning}
               recommendation={scan.recommendation}
@@ -159,7 +159,7 @@ export default function ResultsPage({ params }: ResultsPageProps) {
               onDownloadPdf={handleDownloadPdf}
             />
           </div>
-          <div className="rounded-[32px] border border-white/10 bg-[#0B1121]/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.35)]">
+          <div className="rounded-[32px] border border-border-primary bg-bg-card p-6 shadow-xs transition-colors duration-200">
             <EvidencePanel evidence={scan.evidence} />
           </div>
         </div>

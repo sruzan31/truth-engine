@@ -3,12 +3,8 @@ import os
 import json
 from typing import List, Dict, Any, Optional
 from motor.motor_asyncio import AsyncIOMotorClient
-try:
-    from app.config import settings
-    from app.models.schemas import AnalysisResult
-except ImportError:
-    from app.config import settings
-    from app.models.schemas import AnalysisResult
+from app.config import settings
+from app.models.schemas import AnalysisResult
 
 logger = logging.getLogger("uvicorn")
 

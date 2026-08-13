@@ -8,27 +8,25 @@ export default function LoginPage() {
   const router = useRouter();
 
   return (
-    <div className="min-h-screen overflow-hidden bg-[#060B14] text-white">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.18),_transparent_35%),radial-gradient(circle_at_bottom_right,_rgba(6,182,212,0.16),_transparent_28%)]" />
-      <div className="pointer-events-none absolute -left-24 top-20 h-96 w-96 rounded-full bg-[#7C3AED]/20 blur-[120px]" />
-      <div className="pointer-events-none absolute right-10 top-32 h-72 w-72 rounded-full bg-[#06B6D4]/20 blur-[100px]" />
+    <div className="min-h-screen overflow-hidden bg-bg-primary text-text-primary transition-colors duration-200">
+      <div className="pointer-events-none absolute inset-0" style={{ background: 'var(--bg-glow)' }} />
       <div className="relative z-10 flex min-h-screen items-center justify-center px-4 py-12">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: 'easeOut' }}
-          className="w-full max-w-xl rounded-[34px] border border-white/10 bg-[#0F172A]/95 p-10 shadow-[0_40px_120px_rgba(0,0,0,0.45)]"
+          className="w-full max-w-xl rounded-[34px] border border-border-primary bg-bg-card p-10 shadow-xs transition-colors duration-200"
         >
           <div className="space-y-8 text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-gradient-to-br from-[#3B82F6] to-[#06B6D4] shadow-[0_20px_80px_rgba(59,130,246,0.25)]">
-              <Shield className="h-6 w-6 text-white" />
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-3xl bg-bg-surface border border-border-primary text-text-primary shadow-xs">
+              <Shield className="h-6 w-6 text-text-primary" />
             </div>
             <div className="space-y-3">
-              <p className="text-sm uppercase tracking-[0.4em] text-[#94A3B8]">Truth Engine</p>
-              <h1 className="text-4xl font-semibold tracking-tight text-white sm:text-5xl">
+              <p className="text-sm uppercase tracking-[0.4em] text-text-muted">Truth Engine</p>
+              <h1 className="text-4xl font-semibold tracking-tight text-text-primary sm:text-5xl">
                 Secure your digital world.
               </h1>
-              <p className="mx-auto max-w-xl text-sm leading-7 text-[#CBD5E1]/85">
+              <p className="mx-auto max-w-xl text-sm leading-7 text-text-secondary">
                 Access the premium AI trust analysis platform backed by FastAPI. Direct access mode is enabled.
               </p>
             </div>
@@ -36,29 +34,29 @@ export default function LoginPage() {
 
           <motion.div
             whileHover={{ y: -4 }}
-            className="mt-10 rounded-[28px] border border-white/10 bg-[#111827]/90 p-7 shadow-[0_30px_80px_rgba(0,0,0,0.3)]"
+            className="mt-10 rounded-[28px] border border-border-primary bg-bg-surface p-7 shadow-xs transition-colors duration-200"
           >
             <button
               type="button"
               onClick={() => router.push('/dashboard')}
-              className="inline-flex w-full items-center justify-center gap-3 rounded-3xl bg-gradient-to-r from-[#3B82F6] to-[#06B6D4] px-6 py-4 text-sm font-semibold text-white shadow-[0_20px_70px_rgba(59,130,246,0.24)] transition duration-300 hover:-translate-y-0.5 hover:opacity-95 focus:outline-none"
+              className="inline-flex w-full items-center justify-center gap-3 rounded-3xl bg-text-primary px-6 py-4 text-sm font-semibold text-bg-primary transition duration-300 hover:opacity-90 focus:outline-none cursor-pointer"
             >
               <span>Enter Security Dashboard</span>
               <ArrowRight className="h-5 w-5" />
             </button>
 
-            <div className="mt-6 rounded-[24px] border border-white/10 bg-white/5 p-4 text-left text-sm text-[#CBD5E1]">
-              <p className="font-semibold text-white">Privacy first.</p>
-              <p className="mt-2 text-[#94A3B8]">
+            <div className="mt-6 rounded-[24px] border border-border-primary bg-bg-secondary p-4 text-left text-sm text-text-secondary">
+              <p className="font-semibold text-text-primary">Privacy first.</p>
+              <p className="mt-2 text-text-muted">
                 Truth Engine processes your verification scans securely without storing sensitive authentication credentials.
               </p>
             </div>
 
-            <div className="mt-8 grid gap-3 text-xs text-[#94A3B8] sm:grid-cols-2">
-              <a href="/privacy" className="transition hover:text-white">
+            <div className="mt-8 grid gap-3 text-xs text-text-muted sm:grid-cols-2">
+              <a href="/privacy" className="transition hover:text-text-primary">
                 Privacy Policy
               </a>
-              <a href="/terms" className="transition hover:text-white">
+              <a href="/terms" className="transition hover:text-text-primary">
                 Terms of Service
               </a>
             </div>
@@ -68,4 +66,3 @@ export default function LoginPage() {
     </div>
   );
 }
-

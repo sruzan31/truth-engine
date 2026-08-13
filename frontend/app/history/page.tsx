@@ -32,16 +32,16 @@ export default function HistoryPage() {
 
   return (
     <div className="space-y-8 py-6">
-      <div className="rounded-[32px] border border-white/10 bg-[#0B1121]/95 p-8 shadow-[0_40px_120px_rgba(0,0,0,0.35)]">
+      <div className="rounded-[32px] border border-border-primary bg-bg-card p-8 shadow-xs transition-colors duration-200">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111827]/85 px-4 py-2 text-xs uppercase tracking-[0.32em] text-[#94A3B8]">
-              <History className="h-4 w-4 text-[#7C3AED]" />
+            <div className="inline-flex items-center gap-2 rounded-full border border-border-primary bg-bg-surface px-4 py-2 text-xs uppercase tracking-[0.32em] text-text-primary">
+              <History className="h-4 w-4 text-text-primary" />
               Audit Archive
             </div>
             <div>
-              <h1 className="text-4xl font-semibold text-white">Security Audit Archive</h1>
-              <p className="mt-2 text-sm leading-7 text-[#CBD5E1]">
+              <h1 className="text-4xl font-semibold text-text-primary">Security Audit Archive</h1>
+              <p className="mt-2 text-sm leading-7 text-text-secondary">
                 Immutable evidence of every verification scan, available for compliance reporting and investigation.
               </p>
             </div>
@@ -57,7 +57,7 @@ export default function HistoryPage() {
               downloadAnchor.click();
               downloadAnchor.remove();
             }}
-            className="inline-flex items-center gap-2 rounded-full bg-[#3B82F6] px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-[#3B82F6]/20 transition hover:bg-[#2563EB]"
+            className="inline-flex items-center gap-2 rounded-full bg-text-primary px-4 py-3 text-sm font-semibold text-bg-primary transition hover:opacity-90 cursor-pointer"
           >
             <Download className="h-4 w-4" />
             Export Audit Log
@@ -66,15 +66,15 @@ export default function HistoryPage() {
       </div>
 
       {error ? (
-        <div className="rounded-[28px] border border-[#F87171]/20 bg-[#7F1D1D]/10 p-4 text-sm text-[#FECACA] shadow-sm">
+        <div className="rounded-[28px] border border-border-primary bg-bg-surface p-4 text-sm text-text-primary shadow-xs">
           <div className="flex items-center gap-2">
-            <ShieldAlert className="h-4 w-4 text-[#FECACA]" />
+            <ShieldAlert className="h-4 w-4 text-text-primary" />
             <span>{error}</span>
           </div>
         </div>
       ) : null}
 
-      <div className="rounded-[32px] border border-white/10 bg-[#0F172A]/95 p-6 shadow-[0_30px_80px_rgba(0,0,0,0.3)]">
+      <div className="rounded-[32px] border border-border-primary bg-bg-card p-6 shadow-xs transition-colors duration-200">
         {loading ? <Skeleton className="h-96 w-full rounded-[28px]" /> : <HistoryTable scans={scans} />}
       </div>
     </div>

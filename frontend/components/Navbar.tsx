@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { motion } from 'framer-motion';
@@ -13,6 +13,8 @@ import {
   History,
   Info,
   UserCircle,
+  Sun,
+  Moon,
 } from 'lucide-react';
 
 const navItems = [
@@ -25,21 +27,42 @@ const navItems = [
 
 export default function Navbar() {
   const pathname = usePathname();
+  const [theme, setTheme] = useState<'light' | 'dark'>('dark');
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const initialTheme = root.classList.contains('dark') ? 'dark' : 'light';
+    const timerId = setTimeout(() => {
+      setTheme(initialTheme);
+    }, 0);
+    return () => clearTimeout(timerId);
+  }, []);
+
+  const toggleTheme = () => {
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    localStorage.setItem('theme', nextTheme);
+    if (nextTheme === 'dark') {
+      document.documentElement.classList.add('dark');
+    } else {
+      document.documentElement.classList.remove('dark');
+    }
+  };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#060B14]/90 backdrop-blur-xl shadow-[0_20px_80px_rgba(0,0,0,0.2)]">
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-border-primary bg-bg-primary/90 backdrop-blur-xl shadow-xs transition-colors duration-200">
       <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-8 lg:px-12">
         <Link href="/" className="flex items-center gap-3">
-          <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-[#111827] text-[#3B82F6] shadow-[0_20px_80px_rgba(59,130,246,0.16)]">
+          <div className="flex h-12 w-12 items-center justify-center rounded-3xl bg-bg-surface border border-border-primary text-text-primary">
             <Shield className="h-5 w-5" />
           </div>
           <div className="flex flex-col leading-none">
-            <span className="text-sm font-semibold tracking-tight text-white">Truth Engine</span>
-            <span className="text-[10px] uppercase tracking-[0.3em] text-[#94A3B8]">Digital Trust</span>
+            <span className="text-sm font-semibold tracking-tight text-text-primary">Truth Engine</span>
+            <span className="text-[10px] uppercase tracking-[0.3em] text-text-muted">Digital Trust</span>
           </div>
         </Link>
 
-        <nav className="hidden items-center gap-1 rounded-full bg-white/5 px-2 py-1 text-sm text-[#CBD5E1] backdrop-blur-md md:flex">
+        <nav className="hidden items-center gap-1 rounded-full border border-border-primary bg-bg-surface/50 px-2 py-1 text-sm text-text-secondary backdrop-blur-md md:flex">
           {navItems.map((item) => {
             const isActive = pathname === item.href;
             return (
@@ -48,14 +71,14 @@ export default function Navbar() {
                 href={item.href}
                 className={`relative px-4 py-2 transition-all duration-200 ${
                   isActive
-                    ? 'text-white'
-                    : 'text-[#94A3B8] hover:text-white'
+                    ? 'text-text-primary font-semibold'
+                    : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {isActive && (
                   <motion.div
                     layoutId="activeNav"
-                    className="absolute inset-0 rounded-full bg-white/10"
+                    className="absolute inset-0 rounded-full bg-bg-secondary border border-border-primary"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                   />
                 )}
@@ -68,18 +91,27 @@ export default function Navbar() {
           })}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <Link
             href="/analyze"
-            className="hidden items-center gap-2 rounded-full border border-[#3B82F6]/30 bg-[#3B82F6]/10 px-4 py-2 text-sm font-semibold text-[#E0F2FE] transition hover:bg-[#3B82F6]/20 md:inline-flex"
+            className="hidden items-center gap-2 rounded-full border border-border-primary bg-bg-surface px-4 py-2 text-sm font-semibold text-text-primary transition hover:bg-bg-secondary md:inline-flex"
           >
             <ArrowUpRight className="h-4 w-4" />
             Analyze
           </Link>
 
+          <button
+            onClick={toggleTheme}
+            className="rounded-full border border-border-primary bg-bg-surface p-3 text-text-secondary transition hover:bg-bg-secondary hover:text-text-primary cursor-pointer"
+            title={`Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`}
+            aria-label="Toggle Theme"
+          >
+            {theme === 'dark' ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
+          </button>
+
           <Link
             href="/profile"
-            className="rounded-full border border-white/10 bg-white/5 p-3 text-[#94A3B8] transition hover:bg-white/10 hover:text-white"
+            className="rounded-full border border-border-primary bg-bg-surface p-3 text-text-secondary transition hover:bg-bg-secondary hover:text-text-primary"
             title="Profile"
           >
             <UserCircle className="h-4 w-4" />
@@ -87,7 +119,7 @@ export default function Navbar() {
 
           <Link
             href="/settings"
-            className="rounded-full border border-white/10 bg-white/5 p-3 text-[#94A3B8] transition hover:bg-white/10 hover:text-white"
+            className="rounded-full border border-border-primary bg-bg-surface p-3 text-text-secondary transition hover:bg-bg-secondary hover:text-text-primary"
             title="Settings"
           >
             <Settings className="h-4 w-4" />

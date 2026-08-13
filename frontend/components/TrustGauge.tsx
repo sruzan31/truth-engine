@@ -21,18 +21,18 @@ export default function TrustGauge({ score, riskLevel, confidence }: TrustGaugeP
       case 'low':
         return {
           label: 'LOW RISK',
-          color: '#1F7A3E',
-          bg: '#E8F5E9',
-          border: '#C8E6C9',
+          color: 'var(--text-primary)', // Bright white in dark, black in light
+          bg: 'var(--bg-secondary)',
+          border: 'var(--border-color)',
           badgeText: 'Authentic & Verified Safe',
           icon: ShieldCheck,
         };
       case 'medium':
         return {
           label: 'MEDIUM RISK',
-          color: '#C08400',
-          bg: '#FFF8E1',
-          border: '#FFE082',
+          color: 'var(--text-secondary)', // Gray/muted contrast
+          bg: 'var(--bg-surface)',
+          border: 'var(--border-color)',
           badgeText: 'Suspicious Anomalies Detected',
           icon: AlertTriangle,
         };
@@ -40,18 +40,18 @@ export default function TrustGauge({ score, riskLevel, confidence }: TrustGaugeP
       case 'critical':
         return {
           label: riskLevel === 'critical' ? 'CRITICAL THREAT' : 'HIGH RISK',
-          color: '#C62828',
-          bg: '#FFEBEE',
-          border: '#FFCDD2',
+          color: 'var(--text-muted)', // Dark gray / high contrast
+          bg: 'var(--bg-surface)',
+          border: 'var(--border-color)',
           badgeText: 'Phishing / Malware Signature',
           icon: ShieldAlert,
         };
       default:
         return {
           label: 'UNKNOWN',
-          color: '#666666',
-          bg: '#FAFAFA',
-          border: '#E8E8E8',
+          color: 'var(--text-muted)',
+          bg: 'var(--bg-surface)',
+          border: 'var(--border-color)',
           badgeText: 'Analysis Pending',
           icon: Shield,
         };
@@ -62,11 +62,11 @@ export default function TrustGauge({ score, riskLevel, confidence }: TrustGaugeP
   const Icon = config.icon;
 
   return (
-    <div className="truth-card p-6 sm:p-8 bg-[#FFFFFF] border border-[#E8E8E8] rounded-2xl shadow-sm space-y-6">
+    <div className="truth-card p-6 sm:p-8 bg-bg-card border border-border-primary rounded-2xl shadow-xs space-y-6 transition-colors duration-200">
       {/* Top Status Header */}
-      <div className="flex items-center justify-between border-b border-[#E8E8E8] pb-4">
+      <div className="flex items-center justify-between border-b border-border-primary pb-4">
         <div className="flex items-center gap-2">
-          <span className="text-xs font-mono font-semibold uppercase text-[#666666]">
+          <span className="text-xs font-mono font-semibold uppercase text-text-secondary">
             Trust Score Assessment
           </span>
         </div>
@@ -92,7 +92,7 @@ export default function TrustGauge({ score, riskLevel, confidence }: TrustGaugeP
               cx="80"
               cy="80"
               r={radius}
-              stroke="#F6F6F7"
+              stroke="var(--border-color)"
               strokeWidth="10"
               fill="transparent"
             />
@@ -114,10 +114,10 @@ export default function TrustGauge({ score, riskLevel, confidence }: TrustGaugeP
 
           {/* Centered Score */}
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-4xl font-extrabold tracking-tight text-[#111111] font-mono">
+            <span className="text-4xl font-extrabold tracking-tight text-text-primary font-mono">
               {score}
             </span>
-            <span className="text-[10px] font-mono text-[#999999] uppercase tracking-wider">
+            <span className="text-[10px] font-mono text-text-muted uppercase tracking-wider">
               OUT OF 100
             </span>
           </div>
@@ -126,25 +126,25 @@ export default function TrustGauge({ score, riskLevel, confidence }: TrustGaugeP
         {/* Status Metrics Details */}
         <div className="space-y-4 text-center sm:text-left">
           <div className="space-y-1">
-            <span className="text-xs font-mono text-[#666666] uppercase">
+            <span className="text-xs font-mono text-text-secondary uppercase">
               Verdict Summary
             </span>
             <div className="flex items-center gap-2 justify-center sm:justify-start">
               <Icon className="w-5 h-5" style={{ color: config.color }} />
-              <h4 className="text-base font-bold text-[#111111]">
+              <h4 className="text-base font-bold text-text-primary">
                 {config.badgeText}
               </h4>
             </div>
           </div>
 
-          <div className="pt-2 border-t border-[#E8E8E8] grid grid-cols-2 gap-4 text-xs font-mono">
+          <div className="pt-2 border-t border-border-primary grid grid-cols-2 gap-4 text-xs font-mono">
             <div>
-              <span className="text-[#999999] block text-[10px]">CONFIDENCE</span>
-              <span className="text-[#111111] font-bold">{confidence}%</span>
+              <span className="text-text-muted block text-[10px]">CONFIDENCE</span>
+              <span className="text-text-primary font-bold">{confidence}%</span>
             </div>
             <div>
-              <span className="text-[#999999] block text-[10px]">EVIDENCE WEIGHT</span>
-              <span className="text-[#111111] font-bold">Cryptographic</span>
+              <span className="text-text-muted block text-[10px]">EVIDENCE WEIGHT</span>
+              <span className="text-text-primary font-bold">Cryptographic</span>
             </div>
           </div>
         </div>

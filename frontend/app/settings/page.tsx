@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Settings, AlertTriangle } from 'lucide-react';
-import apiService, { ApiError } from '@/services/api';
+import apiService from '@/services/api';
 
 interface ErrorInfo {
   message: string;
@@ -92,12 +92,13 @@ export default function SettingsPage() {
           setServerStatus(data);
           setRetryAttempt(0);
         }
-      } catch (err: any) {
-        console.error('Could not connect to backend server:', err);
+      } catch (err: unknown) {
+        const apiErr = err as { status?: number; message?: string; detail?: string };
+        console.error('Could not connect to backend server:', apiErr);
         if (active) {
-          const status = err.status;
-          const message = err.message || 'Service temporarily unavailable.';
-          const detail = err.detail;
+          const status = apiErr.status;
+          const message = apiErr.message || 'Service temporarily unavailable.';
+          const detail = apiErr.detail;
           setErrorInfo({ status, message, detail });
 
           if (isRetryableError(status) && retryAttempt < 3) {

@@ -1,1 +1,62 @@
+# =============================================
+# Truth Engine — .gitignore
+# =============================================
+
+# --- Dependencies ---
+node_modules/
+
+# --- Next.js ---
+.next/
+out/
+build/
+*.tsbuildinfo
+next-env.d.ts
+
+# --- Python ---
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+dist/
+*.egg
+
+# --- Environment / Secrets ---
+.env
+.env.local
+.env.production
+.env.development
+.env*.local
+
+# --- OS Files ---
 .DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# --- IDE / Editor ---
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+
+# --- Logs ---
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+*.log
+
+# --- Testing / Coverage ---
+coverage/
+.nyc_output/
+.pytest_cache/
+
+# --- Misc ---
+.vercel
+.Jules/
+*.pem

@@ -47,10 +47,30 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#060B14] text-white selection:bg-[#3B82F6] selection:text-white">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var savedTheme = localStorage.getItem('theme');
+                  var systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+                  var currentTheme = savedTheme || systemTheme;
+                  if (currentTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                  } else {
+                    document.documentElement.classList.remove('dark');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="min-h-full flex flex-col bg-bg-primary text-text-primary transition-colors duration-200">
         <Providers>
           <div className="relative overflow-hidden">
-            <div className="pointer-events-none absolute inset-x-0 top-0 h-72 bg-[radial-gradient(circle_at_top,_rgba(59,130,246,0.14),_transparent_60%)]" />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-72" style={{ background: 'var(--bg-glow)' }} />
             <Navbar />
             <main className="relative flex-grow w-full mx-auto px-4 sm:px-8 lg:px-12 pt-28 pb-20">
               <div className="mx-auto w-full max-w-[1440px]">{children}</div>

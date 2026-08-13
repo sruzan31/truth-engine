@@ -1,40 +1,22 @@
 import logging
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from typing import Optional
-try:
-    from app.config import settings
-    from app.models.schemas import (
-        UrlAnalysisRequest, 
-        TextAnalysisRequest, 
-        EmailAnalysisRequest, 
-        AnalysisResult
-    )
-    from app.analyzers.url_analyzer import UrlAnalyzer
-    from app.analyzers.email_analyzer import EmailAnalyzer
-    from app.analyzers.text_analyzer import TextAnalyzer
-    from app.analyzers.image_analyzer import ImageAnalyzer
-    from app.analyzers.qr_analyzer import QrAnalyzer
-    from app.analyzers.pdf_analyzer import PdfAnalyzer
-    from app.analyzers.voice_analyzer import VoiceAnalyzer
-    from app.trust_engine.engine import process_analysis
-    from app.utils.db import db_helper
-except ImportError:
-    from app.config import settings
-    from app.models.schemas import (
-        UrlAnalysisRequest, 
-        TextAnalysisRequest, 
-        EmailAnalysisRequest, 
-        AnalysisResult
-    )
-    from app.analyzers.url_analyzer import UrlAnalyzer
-    from app.analyzers.email_analyzer import EmailAnalyzer
-    from app.analyzers.text_analyzer import TextAnalyzer
-    from app.analyzers.image_analyzer import ImageAnalyzer
-    from app.analyzers.qr_analyzer import QrAnalyzer
-    from app.analyzers.pdf_analyzer import PdfAnalyzer
-    from app.analyzers.voice_analyzer import VoiceAnalyzer
-    from app.trust_engine.engine import process_analysis
-    from app.utils.db import db_helper
+from app.config import settings
+from app.models.schemas import (
+    UrlAnalysisRequest, 
+    TextAnalysisRequest, 
+    EmailAnalysisRequest, 
+    AnalysisResult
+)
+from app.analyzers.url_analyzer import UrlAnalyzer
+from app.analyzers.email_analyzer import EmailAnalyzer
+from app.analyzers.text_analyzer import TextAnalyzer
+from app.analyzers.image_analyzer import ImageAnalyzer
+from app.analyzers.qr_analyzer import QrAnalyzer
+from app.analyzers.pdf_analyzer import PdfAnalyzer
+from app.analyzers.voice_analyzer import VoiceAnalyzer
+from app.trust_engine.engine import process_analysis
+from app.utils.db import db_helper
 
 logger = logging.getLogger("uvicorn")
 router = APIRouter(prefix="/analyze", tags=["Analysis"])

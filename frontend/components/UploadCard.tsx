@@ -145,7 +145,7 @@ export default function UploadCard({
   return (
     <div className="w-full max-w-3xl mx-auto space-y-6">
       {/* Category Pills Navigation */}
-      <div className="flex items-center justify-center gap-1.5 flex-wrap p-1.5 bg-[#F6F6F7] border border-[#E8E8E8] rounded-full">
+      <div className="flex items-center justify-center gap-1.5 flex-wrap p-1.5 bg-bg-secondary border border-border-primary rounded-full transition-colors duration-200">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -161,14 +161,14 @@ export default function UploadCard({
               aria-pressed={isActive}
               className={`relative px-4 py-2 rounded-full text-xs font-medium transition-all duration-200 flex items-center gap-2 ${
                 isActive
-                  ? 'text-[#111111] font-semibold'
-                  : 'text-[#666666] hover:text-[#111111]'
+                  ? 'text-text-primary font-semibold'
+                  : 'text-text-secondary hover:text-text-primary'
               }`}
             >
               {isActive && (
                 <motion.div
                   layoutId="activeUploadTab"
-                  className="absolute inset-0 bg-white rounded-full border border-[#E8E8E8] shadow-[0_1px_3px_rgba(0,0,0,0.06)]"
+                  className="absolute inset-0 bg-bg-surface rounded-full border border-border-primary"
                   transition={{ type: 'spring', stiffness: 400, damping: 30 }}
                 />
               )}
@@ -182,26 +182,26 @@ export default function UploadCard({
       </div>
 
       {/* Main Console Box */}
-      <div className="truth-card p-6 sm:p-8 bg-[#FFFFFF] border border-[#E8E8E8] rounded-2xl shadow-sm space-y-6">
+      <div className="truth-card p-6 sm:p-8 bg-bg-card border border-border-primary rounded-2xl shadow-xs space-y-6 transition-colors duration-200">
         <form onSubmit={handleSubmit} className="space-y-6">
           {/* Tab 1: Website */}
           {activeTab === 'website' && (
             <div className="space-y-3">
-              <label className="block text-xs font-mono font-semibold text-[#111111] uppercase tracking-wider">
+              <label className="block text-xs font-mono font-semibold text-text-primary uppercase tracking-wider">
                 Enter Web Address (URL)
               </label>
               <div className="relative flex items-center">
-                <Globe className="absolute left-4 w-4 h-4 text-[#999999]" />
+                <Globe className="absolute left-4 w-4 h-4 text-text-muted" />
                 <input
                   type="url"
                   value={urlInput}
                   onChange={(e) => setUrlInput(e.target.value)}
                   placeholder="https://example.com/login"
                   required
-                  className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-[#FAFAFA] border border-[#E8E8E8] text-sm text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#111111] focus:bg-[#FFFFFF] transition-all font-mono"
+                  className="w-full pl-11 pr-4 py-3.5 rounded-xl bg-bg-surface border border-border-primary text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-text-primary focus:bg-bg-card transition-all font-mono"
                 />
               </div>
-              <p className="text-[11px] text-[#666666]">
+              <p className="text-[11px] text-text-secondary">
                 Evaluates domain WHOIS, SSL certs, DNS record anomalies, visual brand spoofing, and virus database entries.
               </p>
             </div>
@@ -210,7 +210,7 @@ export default function UploadCard({
           {/* Tab 2: Text */}
           {activeTab === 'text' && (
             <div className="space-y-3">
-              <label className="block text-xs font-mono font-semibold text-[#111111] uppercase tracking-wider">
+              <label className="block text-xs font-mono font-semibold text-text-primary uppercase tracking-wider">
                 Paste Text Content
               </label>
               <textarea
@@ -219,9 +219,9 @@ export default function UploadCard({
                 placeholder="Paste message, email excerpt, article, or statement here to analyze for AI generation or deception..."
                 rows={5}
                 required
-                className="w-full p-4 rounded-xl bg-[#FAFAFA] border border-[#E8E8E8] text-sm text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#111111] focus:bg-[#FFFFFF] transition-all leading-relaxed"
+                className="w-full p-4 rounded-xl bg-bg-surface border border-border-primary text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-text-primary focus:bg-bg-card transition-all leading-relaxed"
               />
-              <p className="text-[11px] text-[#666666]">
+              <p className="text-[11px] text-text-secondary">
                 Detects synthetic language patterns, perplexity anomalies, sentiment manipulation, and generative AI traces.
               </p>
             </div>
@@ -231,7 +231,7 @@ export default function UploadCard({
           {activeTab === 'email' && (
             <div className="space-y-4">
               <div className="space-y-2">
-                <label className="block text-xs font-mono font-semibold text-[#111111] uppercase tracking-wider">
+                <label className="block text-xs font-mono font-semibold text-text-primary uppercase tracking-wider">
                   Email Subject
                 </label>
                 <input
@@ -239,11 +239,11 @@ export default function UploadCard({
                   value={emailSubject}
                   onChange={(e) => setEmailSubject(e.target.value)}
                   placeholder="Urgent: Verify your account information immediately"
-                  className="w-full px-4 py-3 rounded-xl bg-[#FAFAFA] border border-[#E8E8E8] text-sm text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#111111] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full px-4 py-3 rounded-xl bg-bg-surface border border-border-primary text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-text-primary focus:bg-bg-card transition-all"
                 />
               </div>
               <div className="space-y-2">
-                <label className="block text-xs font-mono font-semibold text-[#111111] uppercase tracking-wider">
+                <label className="block text-xs font-mono font-semibold text-text-primary uppercase tracking-wider">
                   Email Body Content
                 </label>
                 <textarea
@@ -252,7 +252,7 @@ export default function UploadCard({
                   placeholder="Paste full email body or headers..."
                   rows={4}
                   required
-                  className="w-full p-4 rounded-xl bg-[#FAFAFA] border border-[#E8E8E8] text-sm text-[#111111] placeholder:text-[#999999] focus:outline-none focus:border-[#111111] focus:bg-[#FFFFFF] transition-all"
+                  className="w-full p-4 rounded-xl bg-bg-surface border border-border-primary text-sm text-text-primary placeholder:text-text-muted focus:outline-none focus:border-text-primary focus:bg-bg-card transition-all"
                 />
               </div>
             </div>
@@ -261,7 +261,7 @@ export default function UploadCard({
           {/* Drag & Drop File Upload Area (For Image, PDF, QR, Voice) */}
           {['image', 'pdf', 'qr', 'voice'].includes(activeTab) && (
             <div className="space-y-3">
-              <label className="block text-xs font-mono font-semibold text-[#111111] uppercase tracking-wider">
+              <label className="block text-xs font-mono font-semibold text-text-primary uppercase tracking-wider">
                 Upload {activeTab.toUpperCase()} File
               </label>
 
@@ -273,14 +273,14 @@ export default function UploadCard({
                   }`}
                 >
                   <input {...getInputProps()} />
-                  <div className="w-12 h-12 rounded-full bg-[#FFFFFF] border border-[#E8E8E8] flex items-center justify-center text-[#111111] shadow-xs">
+                  <div className="w-12 h-12 rounded-full bg-bg-surface border border-border-primary flex items-center justify-center text-text-primary shadow-xs">
                     <Upload className="w-5 h-5 stroke-[1.8]" />
                   </div>
                   <div className="space-y-1">
-                    <p className="text-sm font-semibold text-[#111111]">
+                    <p className="text-sm font-semibold text-text-primary">
                       Click to upload or drag & drop file
                     </p>
-                    <p className="text-xs text-[#666666]">
+                    <p className="text-xs text-text-secondary">
                       {activeTab === 'image' && 'PNG, JPG, WEBP up to 25MB'}
                       {activeTab === 'pdf' && 'PDF documents up to 50MB'}
                       {activeTab === 'qr' && 'QR code screenshots or photos'}
@@ -289,16 +289,16 @@ export default function UploadCard({
                   </div>
                 </div>
               ) : (
-                <div className="p-4 rounded-xl border border-[#E8E8E8] bg-[#FAFAFA] flex items-center justify-between">
+                <div className="p-4 rounded-xl border border-border-primary bg-bg-surface flex items-center justify-between">
                   <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-10 h-10 rounded-lg bg-[#FFFFFF] border border-[#E8E8E8] flex items-center justify-center text-[#111111] shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-bg-secondary border border-border-primary flex items-center justify-center text-text-primary shrink-0">
                       <File className="w-5 h-5 stroke-[1.8]" />
                     </div>
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold text-[#111111] truncate">
+                      <p className="text-xs font-semibold text-text-primary truncate">
                         {selectedFile.name}
                       </p>
-                      <p className="text-[10px] font-mono text-[#666666]">
+                      <p className="text-[10px] font-mono text-text-muted">
                         {(selectedFile.size / (1024 * 1024)).toFixed(2)} MB
                       </p>
                     </div>
@@ -307,7 +307,7 @@ export default function UploadCard({
                     type="button"
                     onClick={() => setSelectedFile(null)}
                     aria-label="Remove selected file"
-                    className="p-1.5 rounded-full hover:bg-[#E8E8E8] text-[#666666] transition-colors"
+                    className="p-1.5 rounded-full hover:bg-bg-secondary text-text-secondary transition-colors cursor-pointer"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -318,14 +318,14 @@ export default function UploadCard({
 
           {/* Action Button */}
           <div className="pt-2 flex items-center justify-between gap-4">
-            <div className="flex items-center gap-2 text-[11px] text-[#666666] font-mono">
-              <CheckCircle2 className="w-3.5 h-3.5 text-[#1F7A3E]" />
+            <div className="flex items-center gap-2 text-[11px] text-text-secondary font-mono">
+              <CheckCircle2 className="w-3.5 h-3.5 text-text-primary" />
               <span>Zero-knowledge privacy guaranteed</span>
             </div>
 
             <button
               type="submit"
-              className="px-6 py-3 rounded-full bg-[#111111] hover:bg-black text-white text-xs font-semibold flex items-center gap-2 transition-all shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98]"
+              className="px-6 py-3 rounded-full bg-text-primary hover:opacity-90 text-bg-primary text-xs font-semibold flex items-center gap-2 transition-all shadow-sm hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
             >
               <span>Run Trust Analysis</span>
               <ArrowRight className="w-4 h-4 stroke-[2]" />
@@ -335,21 +335,21 @@ export default function UploadCard({
       </div>
 
       {/* Supported formats display footer */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs text-[#666666] pt-2">
-        <div className="p-2.5 rounded-xl border border-[#E8E8E8] bg-[#FAFAFA]">
-          <span className="font-mono font-semibold text-[#111111] block">Multi-modal</span>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center text-xs text-text-secondary pt-2">
+        <div className="p-2.5 rounded-xl border border-border-primary bg-bg-surface">
+          <span className="font-mono font-semibold text-text-primary block">Multi-modal</span>
           <span className="text-[10px]">AI + Cryptographic</span>
         </div>
-        <div className="p-2.5 rounded-xl border border-[#E8E8E8] bg-[#FAFAFA]">
-          <span className="font-mono font-semibold text-[#111111] block">Latency</span>
+        <div className="p-2.5 rounded-xl border border-border-primary bg-bg-surface">
+          <span className="font-mono font-semibold text-text-primary block">Latency</span>
           <span className="text-[10px]">&lt; 1.5 Seconds</span>
         </div>
-        <div className="p-2.5 rounded-xl border border-[#E8E8E8] bg-[#FAFAFA]">
-          <span className="font-mono font-semibold text-[#111111] block">Engine</span>
+        <div className="p-2.5 rounded-xl border border-border-primary bg-bg-surface">
+          <span className="font-mono font-semibold text-text-primary block">Engine</span>
           <span className="text-[10px]">Gemini 2.5 Pro + VirusTotal</span>
         </div>
-        <div className="p-2.5 rounded-xl border border-[#E8E8E8] bg-[#FAFAFA]">
-          <span className="font-mono font-semibold text-[#111111] block">Standard</span>
+        <div className="p-2.5 rounded-xl border border-border-primary bg-bg-surface">
+          <span className="font-mono font-semibold text-text-primary block">Standard</span>
           <span className="text-[10px]">NIST Cybersecurity Framework</span>
         </div>
       </div>
