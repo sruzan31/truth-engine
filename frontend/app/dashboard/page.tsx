@@ -96,12 +96,13 @@ export default function DashboardPage() {
           setScans(historyData);
           setRetryAttempt(0);
         }
-      } catch (err: any) {
+      } catch (err: unknown) {
         console.error('Failed to fetch dashboard data:', err);
         if (active) {
-          const status = err.status;
-          const message = err.message || 'Service temporarily unavailable.';
-          const detail = err.detail;
+          const e = err as any;
+          const status = e.status;
+          const message = e.message || 'Service temporarily unavailable.';
+          const detail = e.detail;
           setErrorInfo({ status, message, detail });
 
           if (isRetryableError(status) && retryAttempt < 3) {
