@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Search, ArrowUpRight } from 'lucide-react';
 import { AnalysisResult } from '@/types';
@@ -15,15 +15,20 @@ export default function HistoryTable({ scans }: HistoryTableProps) {
   const [selectedType, setSelectedType] = useState<string>('all');
   const [selectedRisk, setSelectedRisk] = useState<string>('all');
 
-  const filteredScans = scans.filter((scan) => {
-    const matchesSearch =
-      scan.target.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      scan.scan_id.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesType = selectedType === 'all' || scan.scan_type === selectedType;
-    const matchesRisk = selectedRisk === 'all' || scan.risk_level === selectedRisk;
+  // ⚡ Bolt: Memoize filtered scans to prevent recalculating on unrelated renders
+  // and hoist searchTerm.toLowerCase() out of the loop for O(n) string ops instead of O(n*2)
+  const filteredScans = useMemo(() => {
+    const lowerSearchTerm = searchTerm.toLowerCase();
+    return scans.filter((scan) => {
+      const matchesSearch =
+        scan.target.toLowerCase().includes(lowerSearchTerm) ||
+        scan.scan_id.toLowerCase().includes(lowerSearchTerm);
+      const matchesType = selectedType === 'all' || scan.scan_type === selectedType;
+      const matchesRisk = selectedRisk === 'all' || scan.risk_level === selectedRisk;
 
-    return matchesSearch && matchesType && matchesRisk;
-  });
+      return matchesSearch && matchesType && matchesRisk;
+    });
+  }, [scans, searchTerm, selectedType, selectedRisk]);
 
   const getRiskBadge = (level: AnalysisResult['risk_level']) => {
     switch (level) {
