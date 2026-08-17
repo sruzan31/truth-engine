@@ -1,0 +1,3 @@
+## 2025-02-27 - [Extracted String Computations from React List Filtering]
+**Learning:** Performing multiple string transformations (`.toLowerCase()`) inside a generic `.filter()` block during frequent key events (like typing in a search bar) led to 2*N repetitive re-allocations of memory, stalling the main thread unnecessarily.
+**Action:** Always hoist non-varying computed variables outside loops and `.filter()` operations inside React component scope. Ensure the entire array transformation chain is correctly wrapped inside `useMemo` to prevent unneeded reprocessing.

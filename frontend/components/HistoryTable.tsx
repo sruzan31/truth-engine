@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { Search, ArrowUpRight } from 'lucide-react';
 import { AnalysisResult } from '@/types';
@@ -15,15 +15,22 @@ export default function HistoryTable({ scans }: HistoryTableProps) {
   const [selectedType, setSelectedType] = useState<string>('all');
   const [selectedRisk, setSelectedRisk] = useState<string>('all');
 
-  const filteredScans = scans.filter((scan) => {
-    const matchesSearch =
-      scan.target.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      scan.scan_id.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesType = selectedType === 'all' || scan.scan_type === selectedType;
-    const matchesRisk = selectedRisk === 'all' || scan.risk_level === selectedRisk;
+  // ⚡ Bolt Performance Optimization:
+  // 1. Memoized the filtered list so it only recalculates when dependencies change, avoiding unnecessary filtering on re-renders.
+  // 2. Extracted `searchTerm.toLowerCase()` outside the loop. Previously, it executed 2*N times during filtering.
+  const filteredScans = useMemo(() => {
+    const lowerSearchTerm = searchTerm.toLowerCase();
 
-    return matchesSearch && matchesType && matchesRisk;
-  });
+    return scans.filter((scan) => {
+      const matchesSearch =
+        scan.target.toLowerCase().includes(lowerSearchTerm) ||
+        scan.scan_id.toLowerCase().includes(lowerSearchTerm);
+      const matchesType = selectedType === 'all' || scan.scan_type === selectedType;
+      const matchesRisk = selectedRisk === 'all' || scan.risk_level === selectedRisk;
+
+      return matchesSearch && matchesType && matchesRisk;
+    });
+  }, [scans, searchTerm, selectedType, selectedRisk]);
 
   const getRiskBadge = (level: AnalysisResult['risk_level']) => {
     switch (level) {
