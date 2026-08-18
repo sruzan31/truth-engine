@@ -80,8 +80,12 @@ class PdfAnalyzer(BaseAnalyzer):
         creator = meta.get("creator", "")
         producer = meta.get("producer", "")
         
+        # Optimize performance by pre-lowercasing creator/producer strings once before looping
+        creator_lower = creator.lower()
+        producer_lower = producer.lower()
+
         for p in ["evince", "phantom", "exploit"]:
-            if p in producer.lower() or p in creator.lower():
+            if p in producer_lower or p in creator_lower:
                 score = 60.0
                 status = "warning"
                 details.append(f"Suspicious PDF tool signature: '{producer or creator}'")
